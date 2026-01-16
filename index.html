@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DQX 職業図鑑</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a href="index.html">職業一覧</a>
+  <a href="end.html">エンドコンテンツ</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-overlay">
+    <h1>DQX 職業図鑑</h1>
+    <p>自分用まとめノート</p>
+  </div>
+</header>
+
+<div class="toolbar">
+  <input type="text" id="search" placeholder="職業検索">
+  <select id="sort">
+    <option value="kana">五十音順</option>
+    <option value="role">役割順</option>
+  </select>
+
+  <button onclick="setFilter('all')">すべて</button>
+  <button onclick="setFilter('前衛')">前衛</button>
+  <button onclick="setFilter('回復')">回復</button>
+  <button onclick="setFilter('補助')">補助</button>
+  <button onclick="setFilter('後衛')">後衛</button>
+</div>
+
+<div id="jobList" class="grid"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

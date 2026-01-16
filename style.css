@@ -1,0 +1,172 @@
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #0b1d3a, #000);
+  color: #e6f2ff;
+  font-family: "Yu Gothic", sans-serif;
+  overflow-x: hidden;
+}
+
+/* ナビ */
+nav {
+  background: #06162f;
+  padding: 10px;
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  border-bottom: 2px solid #3fa9ff;
+}
+
+nav a {
+  color: #9fd3ff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover {
+  text-shadow: 0 0 10px #4fa8ff;
+}
+
+/* ヘッダー画像 */
+.hero {
+  position: relative;
+  aspect-ratio: 3 / 2;   /* ← 1536:1024 = 3:2 */
+  width: 100%;
+  background: url("images/header.jpg") center/contain no-repeat;
+  background-color: #000; /* 余白が出た時用 */
+  overflow: hidden;
+}
+
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.8));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  text-shadow: 0 0 10px #4fa8ff, 0 0 20px #4fa8ff;
+  animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 6px #4fa8ff; }
+  to   { text-shadow: 0 0 20px #7fc7ff; }
+}
+
+/* ツールバー */
+.toolbar {
+  padding: 10px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.toolbar input, .toolbar select, .toolbar button {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: none;
+  background: #0e2a55;
+  color: white;
+}
+
+.toolbar button:active {
+  transform: scale(0.92);
+}
+
+/* カード */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+  padding: 20px;
+}
+
+.card {
+  background: rgba(20,40,80,0.7);
+  border: 1px solid #3fa9ff;
+  border-radius: 15px;
+  padding: 15px;
+  box-shadow: 0 0 15px rgba(0,150,255,0.3);
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeIn 0.8s forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* エンドページ */
+.content {
+  padding: 20px;
+  display: grid;
+  gap: 15px;
+}
+.hero {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  width: 100%;
+  background: url("images/header.jpg") center/contain no-repeat;
+  background-color: #000;
+  overflow: hidden;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    rgba(0,0,0,0.4),
+    rgba(0,0,0,0.6)
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-title {
+  font-size: 2.5rem;
+  color: #fff;
+  text-shadow: 0 0 10px gold, 0 0 20px #00f;
+  margin-bottom: 30px;
+  animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px gold; }
+  to   { text-shadow: 0 0 25px cyan; }
+}
+
+.hero-nav {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.hero-btn {
+  padding: 14px 28px;
+  font-size: 1.1rem;
+  background: linear-gradient(#1e90ff, #003366);
+  border: 2px solid #66ccff;
+  border-radius: 12px;
+  color: white;
+  text-decoration: none;
+  box-shadow: 0 0 10px rgba(0,150,255,0.7);
+  transition: all 0.2s ease;
+}
+
+.hero-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 0 20px gold;
+}

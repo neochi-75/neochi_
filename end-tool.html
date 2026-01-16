@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>エンド詳細</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1 id="title">エンド詳細</h1>
+  <nav class="global-nav">
+    <a href="home.html">ホーム</a>
+    <a href="index.html">職業図鑑</a>
+    <a href="end.html">エンドコンテンツ</a>
+  </nav>
+</header>
+
+<main id="content"></main>
+
+<script src="end.js"></script>
+<script>
+const id = new URLSearchParams(location.search).get("id");
+const data = ends.find(e => e.id === id);
+
+if (data) {
+  document.getElementById("title").textContent = data.name;
+  document.getElementById("content").innerHTML = `
+    <h2>${data.name}</h2>
+    <p>${data.desc}</p>
+    <p><b>おすすめ職:</b> ${data.jobs}</p>
+  `;
+}
+</script>
+
+</body>
+<div class="slime-layer">
+  <div class="slime blue" style="left:10%; top:60%; animation-delay:0s"><div class="mouth"></div></div>
+  <div class="slime orange" style="left:70%; top:40%; animation-delay:5s"><div class="mouth"></div></div>
+  <div class="slime metal" style="left:40%; top:70%; animation-delay:10s"><div class="mouth"></div></div>
+</div>
+
+</html>
